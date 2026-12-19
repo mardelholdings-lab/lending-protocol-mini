@@ -37,12 +37,28 @@ close factor and liquidation bonus.
    liquidator repays part of the debt and takes collateral at a discount
    (`liquidate`) — which is what keeps the pool solvent.
 
+## Demo front-end (`frontend/`)
+
+A working lending dApp UI for LendingPool: MetaMask connect, a live
+position dashboard — collateral deposited, current debt **with accrued
+interest** (`getDebt`), max additional borrow at 75% LTV, and a
+**color-coded health factor** (green ≥ 1.5, amber 1–1.5, red < 1, with a
+LIQUIDATABLE flag) — plus deposit collateral (with automatic approve),
+borrow, repay (with automatic approve), and withdraw collateral. Static
+HTML + ethers v6 — open `frontend/index.html`, deploy the contracts on a
+testnet, seed the pool with borrow-token liquidity (`supplyLiquidity`),
+paste the three addresses, connect, and borrow.
+
+> Testnet demo only, with the **mock oracle** — prices are set by the
+> oracle owner, not a real market feed. Not production, not audited.
+
 ## Files
 
 - `contracts/LendingPool.sol` — the protocol (interfaces included, no imports)
 - `contracts/MockERC20.sol` — minimal test token with owner mint
 - `contracts/MockOracle.sol` — settable price feed (test scaffolding only)
 - `test/run-tests.js` — executable test suite (solc 0.8.20 + Ganache + ethers v6)
+- `frontend/` — demo lending dApp UI (MetaMask + ethers v6, testnet/mock-oracle demo)
 
 ## Run the tests
 

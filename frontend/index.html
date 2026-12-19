@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LendingPool — Demo Lending dApp</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b0e14; color:#e6e6e6; margin:0; padding:24px; }
+  .card { max-width:560px; margin:0 auto; background:#141926; border:1px solid #232a3d; border-radius:14px; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; } p.sub { color:#9aa4b2; margin:0 0 18px; font-size:14px; }
+  label { display:block; font-size:13px; color:#9aa4b2; margin:14px 0 6px; }
+  input { width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #2b3448; background:#0b0e14; color:#e6e6e6; }
+  button { margin-top:12px; width:100%; padding:11px; border:0; border-radius:8px; background:#f97316; color:#111; font-weight:700; cursor:pointer; }
+  button.secondary { background:#232a3d; color:#e6e6e6; }
+  .row { display:flex; gap:10px; } .row button { flex:1; }
+  .stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #1d2436; font-size:14px; }
+  #status { margin-top:14px; font-size:13px; color:#9aa4b2; white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>LendingPool — Demo Lending Platform</h1>
+  <p class="sub">Deposit collateral, borrow against it at up to 75% LTV, and watch your health factor. Built on the LendingPool contract from Lending Protocol Mini (Aave-style borrow index, ~5% APR interest, liquidations below health factor 1.0).</p>
+
+  <button id="connect">Connect MetaMask</button>
+  <div id="account" style="font-size:13px;color:#9aa4b2;margin-top:8px;">Not connected</div>
+
+  <label>LendingPool contract address</label>
+  <input id="poolAddr" placeholder="0x... (deploy LendingPool + tokens + oracle first)">
+  <label>Collateral token address</label>
+  <input id="collateralAddr" placeholder="0x...">
+  <label>Borrow token address</label>
+  <input id="borrowAddr" placeholder="0x...">
+
+  <div class="stat"><span>Collateral deposited</span><b id="collateralDeposited">—</b></div>
+  <div class="stat"><span>Current debt (incl. accrued interest)</span><b id="debt">—</b></div>
+  <div class="stat"><span>Health factor</span><b id="healthFactor">—</b></div>
+  <div class="stat"><span>Max additional borrow (75% LTV)</span><b id="maxBorrow">—</b></div>
+  <div class="stat"><span>Wallet: collateral token</span><b id="walletCollateral">—</b></div>
+  <div class="stat"><span>Wallet: borrow token</span><b id="walletBorrow">—</b></div>
+  <button class="secondary" id="refresh">Refresh dashboard</button>
+
+  <label>Collateral amount</label>
+  <input id="collateralAmount" type="number" min="0" step="any" placeholder="e.g. 100">
+  <div class="row">
+    <button id="deposit">Deposit collateral</button>
+    <button id="withdraw">Withdraw collateral</button>
+  </div>
+
+  <label>Borrow amount</label>
+  <input id="borrowAmount" type="number" min="0" step="any" placeholder="e.g. 50">
+  <div class="row">
+    <button id="borrow">Borrow</button>
+    <button id="repay">Repay</button>
+  </div>
+
+  <div id="status">Demo front-end for a testnet deployment with a MOCK oracle — prices are set by the oracle owner, not a real market feed. Not production, not audited. Deploy the contracts (Remix, Sepolia / BNB Testnet / Base Sepolia), seed the pool with borrow-token liquidity (supplyLiquidity), paste the addresses, connect, and borrow. No real funds — testnet only.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
